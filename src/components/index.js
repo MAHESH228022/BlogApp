@@ -6,6 +6,7 @@ import LogoutBtn from "./Header/LogoutBtn";
 import Input from "./Input";
 import Button from "./Button"
 import Login from "./Login"
+import RTE from "./RTE";
 
 export{
     Header,
@@ -15,5 +16,6 @@ export{
     LogoutBtn,
     Input,
     Login,
-    Button
+    Button,
+    RTE,
 }
