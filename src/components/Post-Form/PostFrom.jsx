@@ -40,7 +40,7 @@ function PostFrom({post}) {
             data.featuredImage = fileId
             const newPoat = await AppwriteService.createPost({
                 ...data,
-                userId = userData.$id
+                userId: userData.$id
             })
             if (newPost) {
                 navigate(`/post/${newPost.$id}`)

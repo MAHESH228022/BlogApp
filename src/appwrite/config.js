@@ -131,5 +131,5 @@ export class Service{
 }
 
 
-const AppwriteService = new service()
+const AppwriteService = new Service()
 export default AppwriteService

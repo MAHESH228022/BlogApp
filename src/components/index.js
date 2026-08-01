@@ -7,6 +7,11 @@ import Input from "./Input";
 import Button from "./Button"
 import Login from "./Login"
 import RTE from "./RTE";
+import SignUp from "./SignUp"
+import PostForm from "./Post-Form/PostFrom"
+import PostCard from "./PostCard"
+import AurhLayout from "./AuthLayout"
+import Select from "./Select"
 
 export{
     Header,
@@ -18,4 +23,9 @@ export{
     Login,
     Button,
     RTE,
+    SignUp,
+    PostForm,
+    PostCard,
+    AurhLayout,
+    Select
 }

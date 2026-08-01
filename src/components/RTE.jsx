@@ -51,4 +51,3 @@ export default function RTE({name, control, label, defaultValue = ""}) {
         </div>
   )
 }
-import {Editor} from '@tinymce/tinymce-react'
