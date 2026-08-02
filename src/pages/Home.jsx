@@ -1,18 +1,18 @@
-import React, { useState, useEffect} from 'react'
-import AppwriteService from '../appwrite/config'
-import { Container, PostCard } from '../components'
+import React, {useEffect, useState} from 'react'
+import appwriteService from "../appwrite/config";
+import {Container, PostCard} from '../components'
 
 function Home() {
     const [posts, setPosts] = useState([])
 
     useEffect(() => {
-        AppwriteService.getPost().then((posts) =>{
+        appwriteService.getPosts().then((posts) => {
             if (posts) {
-                useState(posts.documents)
+                setPosts(posts.documents)
             }
         })
-    },[])
-
+    }, [])
+  
     if (posts.length === 0) {
         return (
             <div className="w-full py-8 mt-4 text-center">
@@ -20,7 +20,7 @@ function Home() {
                     <div className="flex flex-wrap">
                         <div className="p-2 w-full">
                             <h1 className="text-2xl font-bold hover:text-gray-500">
-                                Login to read posts
+                                No posts available yet
                             </h1>
                         </div>
                     </div>
@@ -28,20 +28,6 @@ function Home() {
             </div>
         )
     }
-
-  return (
-    <div className="w-full py-8 mt-4 text-center">
-        <Container>
-            <div className="flex flex-wrap">
-                <div className="p-2 w-full">
-                    <h1 className="text-2xl font-bold hover:text-gray-500">
-                        Login to read posts
-                    </h1>
-                </div>
-            </div>
-        </Container>
-    </div>
-    )
     return (
         <div className='w-full py-8'>
             <Container>

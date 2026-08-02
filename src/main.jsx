@@ -4,9 +4,15 @@ import { Provider } from 'react-redux'
 import store from './store/store.js'
 import './index.css'
 import App from './App.jsx'
-import { createBrowserRouter } from 'react-router-dom'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { AuthLayout, Login, } from './components/index.js'
+
 import Home from "./pages/Home.jsx"
-import { AurhLayout, Login, SignUp } from './components/index.js'
+import AllPosts from "./pages/AllPosts.jsx"
+import AddPost from "./pages/AddPost.jsx"
+import EditPost from "./pages/EditPost.jsx"
+import Post from "./pages/Post.jsx"
+import SignUp from "./pages/SignUp.jsx"
 
 const router = createBrowserRouter([
   {
@@ -20,21 +26,21 @@ const router = createBrowserRouter([
       {
         path: "/login",
         element:(
-          <AurhLayout authentication ={false}>
+          <AuthLayout authentication ={false}>
             <Login/>
-          </AurhLayout>
+          </AuthLayout>
         )
       },
       {
         path: "/signup",
         element: (
-          <AurhLayout authentication ={false}>
+          <AuthLayout authentication ={false}>
             <SignUp/>
-          </AurhLayout>
+          </AuthLayout>
         )
       },
       {
-        path: "/all-post",
+        path: "/all-posts",
         element: (
           <AuthLayout authentication>
             {" "}
@@ -62,7 +68,7 @@ const router = createBrowserRouter([
       },
       {
         path: "/post/:slug",
-        element: <post/>
+        element: <Post/>
       },
     ],
   },

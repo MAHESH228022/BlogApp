@@ -17,8 +17,14 @@ function Login() {
         try {
             const session = await authService.login(data)
             if (session) {
-                const userData = authService.getCurrentUser()
-                if(userData) dispatch(authLogin(userData));
+                const userData = await authService.getCurrentUser()
+                if (userData) dispatch(authLogin({
+                    userData: {
+                        $id: userData.$id,
+                        name: userData.name,
+                        email: userData.email,
+                    },
+                }));
                 navigate("/")
             } else {
                 

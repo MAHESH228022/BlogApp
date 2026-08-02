@@ -1,27 +1,24 @@
-import conf from "../conf/conf";
-import { Client,ID,Databases,Storage,Query } from "appwrite";
-
+import conf from '../conf/conf.js';
+import { Client, ID, Databases,  Storage, Query } from "appwrite";
 
 export class Service{
     client = new Client();
-    Databases;
+    database;
     bucket;
-
+    
     constructor(){
         this.client
         .setEndpoint(conf.appwriteUrl)
         .setProject(conf.appwriteProjectId);
-        this.databases = new Databases(this.client);
+        this.database = new Databases(this.client);
         this.bucket = new Storage(this.client);
     }
 
-    // Post Service
-    
     async createPost({title, slug, content, featuredImage, status, userId}){
         try {
-            return await this.databases.createPost(
-                conf.appwriteCollectionId,
+            return await this.database.createDocument(
                 conf.appwriteDatabaseId,
+                conf.appwriteCollectionId,
                 slug,
                 {
                     title,
@@ -32,13 +29,13 @@ export class Service{
                 }
             )
         } catch (error) {
-            console.log("Appwrite service :: createPost :: error", error);
+            console.log("Appwrite serive :: createPost :: error", error);
         }
     }
 
-    async updatePost(slug,{title, content, featuredImage, status, userId}){
+    async updatePost(slug, {title, content, featuredImage, status}){
         try {
-            return await this.databases.updateDocument(
+            return await this.database.updateDocument(
                 conf.appwriteDatabaseId,
                 conf.appwriteCollectionId,
                 slug,
@@ -47,77 +44,82 @@ export class Service{
                     content,
                     featuredImage,
                     status,
+
                 }
             )
         } catch (error) {
-            console.log("Appwrite service :: createPost :: error", error);
+            console.log("Appwrite serive :: updatePost :: error", error);
         }
     }
 
     async deletePost(slug){
         try {
-            await this.databases.deleteDocument(
+            await this.database.deleteDocument(
                 conf.appwriteDatabaseId,
                 conf.appwriteCollectionId,
-                slug,
+                slug
+            
             )
             return true
         } catch (error) {
-            console.log("Appwrite service :: createPost :: error", error);
+            console.log("Appwrite serive :: deletePost :: error", error);
             return false
         }
     }
 
     async getPost(slug){
         try {
-            return await this.databases.getDocument(
+            return await this.database.getDocument(
                 conf.appwriteDatabaseId,
                 conf.appwriteCollectionId,
-                slug,
+                slug
+            
             )
         } catch (error) {
-            console.log("Appwrite service :: createPost :: error", error);
+            console.log("Appwrite serive :: getPost :: error", error);
             return false
         }
     }
 
     async getPosts(queries = [Query.equal("status", "active")]){
         try {
-            return await this.databases.listDocuments(
+            return await this.database.listDocuments(
                 conf.appwriteDatabaseId,
                 conf.appwriteCollectionId,
                 queries,
+                
+
             )
         } catch (error) {
-            console.log("Appwrite service :: createPost :: error", error);
+            console.log("Appwrite serive :: getPosts :: error", error);
             return false
         }
     }
 
-    // File Service
+    // file upload service
 
     async uploadFile(file){
         try {
             return await this.bucket.createFile(
                 conf.appwriteBucketId,
-                ID.unique,
-                file,
+                ID.unique(),
+                file
             )
         } catch (error) {
-            console.log("Appwrite service :: createPost :: error", error);
-            return false;
+            console.log("Appwrite serive :: uploadFile :: error", error);
+            return false
         }
     }
 
     async deleteFile(fileId){
         try {
-            return await this.bucket.deleteFile(
+            await this.bucket.deleteFile(
                 conf.appwriteBucketId,
-                fileId,
+                fileId
             )
             return true
         } catch (error) {
-            console.log("Appwrite service :: createPost :: error", error);
+            console.log("Appwrite serive :: deleteFile :: error", error);
             return false
         }
     }
@@ -125,11 +127,11 @@ export class Service{
     getFilePreview(fileId){
         return this.bucket.getFilePreview(
             conf.appwriteBucketId,
-            fileId,
+            fileId
         )
     }
 }
 
 
-const AppwriteService = new Service()
-export default AppwriteService
+const service = new Service()
+export default service

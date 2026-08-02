@@ -8,7 +8,7 @@ import { useForm } from 'react-hook-form'
 
 function SignUp() {
     const dispatch = useDispatch()
-    const navigate = useNagivate()
+    const navigate = useNavigate()
     const [error, setError] = useState("")
     const {register, handleSubmit} = useForm()
 
@@ -18,8 +18,8 @@ function SignUp() {
             const userData = await authService.createAccount(data)
             if (userData) {
                 const userData = await authService.getCurrentUser()
-                if (userData) dispatch(login(userData));
-                nagivate("/")
+                if (userData) dispatch(login({ userData }));
+                navigate("/")
             }
         } catch (error) {
             setError(error.message)

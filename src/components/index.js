@@ -10,7 +10,7 @@ import RTE from "./RTE";
 import SignUp from "./SignUp"
 import PostForm from "./Post-Form/PostFrom"
 import PostCard from "./PostCard"
-import AurhLayout from "./AuthLayout"
+import AuthLayout from "./AuthLayout"
 import Select from "./Select"
 
 export{
@@ -26,6 +26,6 @@ export{
     SignUp,
     PostForm,
     PostCard,
-    AurhLayout,
-    Select
+    AuthLayout,
+    Select,
 }
